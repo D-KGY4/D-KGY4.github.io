@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마작 위험패 AI · 퀘이지와잇</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/project-detail.css" />
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = savedTheme || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <div id="siteHeaderSlot"></div>
+
+  <main class="container">
+    <section class="project-detail" aria-label="마작 위험패 AI 상세">
+      <a href="../index.html" class="back-link">← 메인 허브로 돌아가기</a>
+
+      <article class="project-hero-card">
+        <div class="project-meta-top">
+          <span class="project-eyebrow">ANDROID PROJECT</span>
+          <span class="project-status-badge">개발 완료</span>
+        </div>
+        <h1 class="project-page-title">마작 위험패 AI</h1>
+        <p class="project-lead">
+          리치마작 대국 중 각 플레이어의 버림패 흐름과 후로(副露) 여부, 그리고 현재 내 손패 구성을 바탕으로
+          특정 손패를 타패(打牌)했을 때 론(ロン)을 당할 확률을 계산해 사용자에게 보여주는 안드로이드 애플리케이션입니다.
+        </p>
+        <p class="project-lead">
+          리치마작에서는 국면과 패 조합에 따라 방총(론) 위험도가 크게 달라지므로, 내 손패 중 어떤 패를 냈을 때 론을 당할
+          가능성이 높은지 확률 형태로 제시해 실전 타패 판단을 돕도록 구성했습니다.
+        </p>
+        <p class="project-lead">
+          학습 데이터 확보를 위해 리치마작 룰 기반의 자동 대국 시뮬레이션을 Python으로 구현해 5,000건의 데이터를 생성하고,
+          Python TensorFlow로 모델을 학습시킨 뒤 안드로이드 앱(Kotlin · Android Jetpack Compose)에 반영했습니다.
+        </p>
+        <ul class="project-stack-list" aria-label="사용 기술 스택">
+          <li class="project-stack-tag">Android Jetpack Compose</li>
+          <li class="project-stack-tag">Kotlin</li>
+          <li class="project-stack-tag">Python</li>
+          <li class="project-stack-tag">Python TensorFlow</li>
+        </ul>
+      </article>
+
+      <article class="project-block-card">
+        <h2 class="project-section-title">데이터 생성 · 학습 · 앱 적용 프로세스</h2>
+        <ul class="project-list">
+          <li><strong>1. 리치마작 룰 기반 자동 대국 데이터 생성 (Python):</strong> 실제 대국 기보 데이터를 구하기 어려운 한계를 극복하기 위해, 리치마작 규칙을 반영한 자동 대국 시뮬레이션을 직접 구현해 총 <strong>5,000건</strong>의 학습 데이터를 확보했습니다.</li>
+          <li><strong>2. TensorFlow 위험도 모델 학습:</strong> 생성한 5,000건의 국면·타패 데이터를 바탕으로 Python TensorFlow를 사용해 타패 시 론 위험도를 예측하도록 학습 모델을 구축했습니다.</li>
+          <li><strong>3. 안드로이드 앱 연동 및 위험도 제공 (Kotlin · Jetpack Compose):</strong> 학습된 모델 결과를 안드로이드 앱에 적용하여 각 플레이어의 버림패, 후로, 내 손패 조건에 따른 론 확률을 계산하고 화면에 표시합니다.</li>
+        </ul>
+      </article>
+
+      <section class="preview-grid" aria-label="앱 실행 화면 및 모델 도구 화면">
+        <article class="preview-card">
+          <span class="preview-card-label">ANDROID APP SCREEN</span>
+          <h2 class="preview-card-title">안드로이드 앱 실행 화면</h2>
+          <p class="preview-card-desc">
+            앱 최초 실행 화면과 타패 진행 후 내 손패별 론 확률이 표시된 세로 화면입니다. (클릭 시 확대)
+          </p>
+          <div class="preview-slot preview-slot--multi">
+            <div class="preview-slot-pair">
+              <figure class="preview-shot">
+                <img src="../assets/images/mahjong-app-home.png" alt="마작 위험패 AI 앱 최초 실행 화면" />
+                <figcaption class="preview-shot-caption">최초 실행 화면</figcaption>
+              </figure>
+              <figure class="preview-shot">
+                <img src="../assets/images/mahjong-app-risk.png" alt="타패 진행 후 내 손패 론 확률 표시 화면" />
+                <figcaption class="preview-shot-caption">타패 후 손패 확률 화면</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="preview-card">
+          <span class="preview-card-label">PYTHON MODEL & DATA UI</span>
+          <h2 class="preview-card-title">학습 모델 생성 · 데이터 변환 UI 화면</h2>
+          <p class="preview-card-desc">
+            5,000건 대국 데이터 변환과 Python TensorFlow 모델 학습·변환을 다루는 UI 화면 이미지 영역입니다. (클릭 시 확대)
+          </p>
+          <div class="preview-slot">
+            <img src="../assets/images/mahjong-python-ui.png" alt="Python 학습 모델 생성 및 데이터 변환 UI 화면" />
+          </div>
+        </article>
+      </section>
+
+      <article class="project-block-card">
+        <div class="project-meta-top">
+          <span class="project-eyebrow">DEMO VIDEO</span>
+        </div>
+        <h2 class="project-section-title">실제 기보 기반 앱 시연 영상</h2>
+        <p class="project-lead">
+          실제 대국 기보 흐름에 맞춰 버림패, 후로, 내 손패를 입력하고 타패별 론 위험도 확률이 계산되는 과정을 담은 시연 영상입니다.
+        </p>
+        <div class="video-frame">
+          <div
+            class="custom-video-player"
+            data-markers='[
+              {"time": 35, "title": "론을 당하는 순간", "desc": "손패 드로우 전 나의 위험패 확률이 높은 패들은 8통과 7삭이였습니다."}
+            ]'
+          >
+            <div class="video-stage">
+              <video class="project-demo-video" preload="metadata" playsinline>
+                <source src="../assets/videos/mahjong-risk-demo.mp4" type="video/mp4" />
+                브라우저가 비디오 재생을 지원하지 않습니다.
+              </video>
+            </div>
+            <div class="video-controls-bar">
+              <div class="video-progress-wrap" role="slider" aria-label="영상 재생 위치">
+                <div class="video-progress-track">
+                  <div class="video-progress-fill"></div>
+                </div>
+              </div>
+              <div class="video-bottom-row">
+                <div class="video-left-controls">
+                  <button type="button" class="video-btn" data-video-play>재생</button>
+                  <button type="button" class="video-btn" data-video-mute>음소거</button>
+                  <span class="video-time-readout" data-video-time>00:00 / 00:00</span>
+                </div>
+                <button type="button" class="video-btn" data-video-fullscreen>전체화면</button>
+              </div>
+            </div>
+          </div>
+          <p class="video-caption">실제 기보 데이터 입력 및 손패별 론 확률 계산 시연 · 진행바 마커 또는 아래 구간 설명을 누르면 해당 시점으로 이동합니다.</p>
+          <div class="video-chapters">
+            <h3 class="video-chapters-title">하이라이트 마커 안내</h3>
+            <ul class="video-chapter-list" aria-label="영상 하이라이트 마커 목록"></ul>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="project-footer">
+    <div class="project-footer-inner">
+      <span>© 2026 Dev Hub · 안드로이드 퀘이지와잇</span>
+      <span>마작 위험패 AI</span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site-header.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/image-lightbox.js"></script>
+  <script src="../assets/js/video-scrubber.js"></script>
+</body>
+</html>
