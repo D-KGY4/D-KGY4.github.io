@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이미지 변환 도구 · Dev Hub · 퀘이지와잇</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = savedTheme || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <div id="siteHeaderSlot"></div>
+
+  <main class="container">
+    <section class="hero-welcome tool-hero">
+      <div class="welcome-badge">WEB UTILITY · 퀘이지와잇 Hub</div>
+      <h1 class="hero-title">
+        브라우저에서 바로 쓰는<br />
+        <span class="hero-title-accent">이미지 변환 도구</span>
+      </h1>
+      <p class="tool-lead">
+        이미지는 외부 서버로 전송되지 않고 현재 브라우저 내에서만 처리됩니다.<br />
+        <strong>PNG · JPEG · WebP</strong> 변환과 품질·배경 옵션을 적용한 뒤,<br />
+        변환 전·후 <strong>해상도와 파일 용량</strong>을 비교하고 바로 저장할 수 있습니다.
+      </p>
+    </section>
+
+    <section class="tool-workspace" aria-label="이미지 변환 작업 영역">
+      <div class="tool-card drop-card">
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="이미지 파일 선택 또는 드래그">
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+          <div class="drop-icon" aria-hidden="true">🖼️</div>
+          <p class="drop-title">여기에 이미지를 끌어다 놓거나 클릭해 선택하세요</p>
+          <p class="drop-hint">지원 원본: PNG · JPG/JPEG · WebP · GIF</p>
+        </div>
+
+        <div id="previewStage" class="preview-stage hidden">
+          <div class="preview-box">
+            <div class="preview-header">
+              <span class="preview-label">원본 이미지</span>
+              <span id="originalMeta" class="preview-meta">-</span>
+            </div>
+            <div class="preview-canvas">
+              <img id="originalPreview" alt="원본 이미지 미리보기" />
+            </div>
+          </div>
+
+          <div class="preview-box">
+            <div class="preview-header">
+              <span class="preview-label">변환 결과</span>
+              <span id="convertedMeta" class="preview-meta">-</span>
+            </div>
+            <div class="preview-canvas checkerboard">
+              <img id="convertedPreview" alt="변환된 이미지 미리보기" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-card option-card">
+        <div class="option-header">
+          <h2>변환 설정</h2>
+          <span class="option-tag">A → B 포맷</span>
+        </div>
+
+        <div class="option-group">
+          <label for="targetFormat">대상 확장자 (B)</label>
+          <select id="targetFormat">
+            <option value="image/webp" selected>WebP (.webp)</option>
+            <option value="image/png">PNG (.png)</option>
+            <option value="image/jpeg">JPEG (.jpg)</option>
+          </select>
+        </div>
+
+        <div id="qualityGroup" class="option-group">
+          <div class="option-label-row">
+            <label for="qualityRange">출력 품질 (JPEG / WebP)</label>
+            <span id="qualityValue" class="quality-badge">90%</span>
+          </div>
+          <input id="qualityRange" type="range" min="0.1" max="1" step="0.05" value="0.9" />
+          <p class="option-help">
+            일반적으로는 높을수록 선명하고 용량이 커지지만, 슬라이더 구간(95% 등 고품질 구간에서 급증하거나
+            100%에서 다르게 처리되는 경우)과 투명 배경 유지 여부, 브라우저 WebP 인코더 특성에 따라
+            품질 대비 용량이 예상과 다르게 커지거나 역전될 수 있습니다. PNG는 무손실 포맷이라 품질 설정이 제외됩니다.
+          </p>
+        </div>
+
+        <div class="option-group">
+          <label class="checkbox-row">
+            <input id="fillWhiteBg" type="checkbox" checked />
+            <span>투명 배경을 흰색으로 채우기 (JPEG 변환 시 권장)</span>
+          </label>
+        </div>
+
+        <div class="option-group">
+          <label for="outputName">저장 파일명</label>
+          <div class="filename-input-wrap">
+            <input id="outputName" type="text" placeholder="converted-image" autocomplete="off" />
+            <span id="extBadge" class="ext-badge">.webp</span>
+          </div>
+        </div>
+
+        <div id="sizeSummary" class="size-summary hidden">
+          <div class="summary-item">
+            <span class="summary-title">원본 용량</span>
+            <strong id="origSizeText">-</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-title">변환 용량</span>
+            <strong id="convSizeText">-</strong>
+          </div>
+          <div class="summary-item">
+            <span class="summary-title">변화율</span>
+            <strong id="ratioText">-</strong>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button id="convertBtn" type="button" class="tool-btn tool-btn-primary" disabled>변환 실행</button>
+          <a id="downloadBtn" class="tool-btn tool-btn-secondary disabled" download aria-disabled="true">다운로드</a>
+        </div>
+
+        <p id="statusMessage" class="status-text" role="status" aria-live="polite">
+          변환할 이미지를 먼저 선택해 주세요.
+        </p>
+      </aside>
+    </section>
+  </main>
+
+  <script src="../../assets/js/site-header.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

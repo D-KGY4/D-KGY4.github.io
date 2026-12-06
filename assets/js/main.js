@@ -1,10 +1,19 @@
-const isSubPage =
-  window.location.pathname.includes("/projects/") ||
-  window.location.pathname.includes("/utils/");
-const assetPrefix = isSubPage ? "../" : "";
-const projectPrefix = window.location.pathname.includes("/projects/")
-  ? ""
+const pathname = window.location.pathname;
+const isDeepSubPage = /\/(projects|utils)\/[^/]+\//.test(pathname);
+const isShallowSubPage =
+  !isDeepSubPage && (pathname.includes("/projects/") || pathname.includes("/utils/"));
+
+const assetPrefix = isDeepSubPage ? "../../" : isShallowSubPage ? "../" : "";
+const projectPrefix = pathname.includes("/projects/")
+  ? isDeepSubPage
+    ? "../"
+    : ""
   : `${assetPrefix}projects/`;
+const utilPrefix = pathname.includes("/utils/")
+  ? isDeepSubPage
+    ? "../"
+    : ""
+  : `${assetPrefix}utils/`;
 
 const NAV_DROPDOWNS = {
   projects: [
@@ -14,7 +23,13 @@ const NAV_DROPDOWNS = {
       sub: "버림패·국면 기반 타패 위험도 분석 앱"
     }
   ],
-  utils: []
+  utils: [
+    {
+      label: "이미지 변환 도구",
+      href: `${utilPrefix}image-converter/index.html`,
+      sub: "PNG · JPEG · WebP 확장자 변환 및 용량 비교"
+    }
+  ]
 };
 
 function applyTheme(theme) {
@@ -75,7 +90,9 @@ function renderMenus() {
 
 function syncHeaderState() {
   renderMenus();
-  const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+  const savedTheme = localStorage.getItem("theme");
+  const currentTheme =
+    document.documentElement.getAttribute("data-theme") || savedTheme || "dark";
   applyTheme(currentTheme);
 }
 
@@ -109,7 +126,7 @@ document.addEventListener("click", (e) => {
 
   const themeBtn = e.target.closest("#themeToggleBtn");
   if (themeBtn) {
-    const current = document.documentElement.getAttribute("data-theme");
+    const current = document.documentElement.getAttribute("data-theme") || "dark";
     applyTheme(current === "dark" ? "light" : "dark");
   }
 });

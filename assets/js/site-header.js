@@ -1,7 +1,14 @@
 (function () {
   const path = window.location.pathname;
-  const isSubPage = path.includes("/projects/") || path.includes("/utils/");
-  const prefix = isSubPage ? "../" : "";
+  let prefix = "";
+
+  if (/\/(projects|utils)\/[^/]+\//.test(path)) {
+    // 예: /projects/도구명/index.html 또는 /utils/image-converter/index.html
+    prefix = "../../";
+  } else if (path.includes("/projects/") || path.includes("/utils/")) {
+    // 예: /projects/페이지.html 또는 /utils/페이지.html
+    prefix = "../";
+  }
 
   function renderHeader() {
     const slot = document.getElementById("siteHeaderSlot");
