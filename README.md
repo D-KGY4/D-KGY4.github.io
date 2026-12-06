@@ -1,4 +1,4 @@
-# 퀘이지와잇 (CrazyWhite / 퀘이지와잇) — Developer Portfolio
+# 퀘이지와잇 — Developer Portfolio
 
 안드로이드 앱, 게임, 개발 유틸리티를 만드는 개발자 **퀘이지와잇**의 포트폴리오 저장소입니다.  
 **GitHub Pages**를 통해 [https://D-KGY4.github.io/](https://D-KGY4.github.io/) 에서 확인할 수 있습니다.
